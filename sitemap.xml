@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace your-username and truehue with the real GitHub Pages owner/repository before deployment. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://your-username.github.io/truehue/</loc></url>
-  <url><loc>https://your-username.github.io/truehue/about.html</loc></url>
-  <url><loc>https://your-username.github.io/truehue/privacy.html</loc></url>
-  <url><loc>https://your-username.github.io/truehue/learn/index.html</loc></url>
-  <url><loc>https://your-username.github.io/truehue/learn/four-colours.html</loc></url>
-  <url><loc>https://your-username.github.io/truehue/learn/what-your-colour-means.html</loc></url>
-  <url><loc>https://your-username.github.io/truehue/learn/personality-combinations.html</loc></url>
-  <url><loc>https://your-username.github.io/truehue/learn/communication.html</loc></url>
-  <url><loc>https://your-username.github.io/truehue/learn/personal-strengths.html</loc></url>
+  <url><loc>https://geelskoene.github.io/true-hue/</loc></url>
+  <url><loc>https://geelskoene.github.io/true-hue/about.html</loc></url>
+  <url><loc>https://geelskoene.github.io/true-hue/privacy.html</loc></url>
+  <url><loc>https://geelskoene.github.io/true-hue/learn/index.html</loc></url>
+  <url><loc>https://geelskoene.github.io/true-hue/learn/four-colours.html</loc></url>
+  <url><loc>https://geelskoene.github.io/true-hue/learn/what-your-colour-means.html</loc></url>
+  <url><loc>https://geelskoene.github.io/true-hue/learn/personality-combinations.html</loc></url>
+  <url><loc>https://geelskoene.github.io/true-hue/learn/communication.html</loc></url>
+  <url><loc>https://geelskoene.github.io/true-hue/learn/personal-strengths.html</loc></url>
 </urlset>

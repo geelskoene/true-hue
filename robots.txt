@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace username/repository with the actual GitHub Pages path before deploying.
-Sitemap: https://your-username.github.io/truehue/sitemap.xml
+Sitemap: https://geelskoene.github.io/true-hue/sitemap.xml
