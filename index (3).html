@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrueHue – Free Personality Colour Test | Discover Your Personality Colour</title>
+  <meta name="description" content="Discover your true personality colour with TrueHue. A free 30-question personality test based on real-life situations. Get your primary and secondary colour, percentage breakdown and detailed report. For entertainment and self-discovery.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#18181B">
+  <!-- Canonical URL: Replace the placeholder below with your live GitHub Pages URL, e.g. https://your-username.github.io/truehue/ -->
+  <link rel="canonical" href="https://your-username.github.io/truehue/">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TrueHue – Free Personality Colour Test">
+  <meta property="og:description" content="Discover your true personality colour with a free 30-question test based on real-life situations. Primary colour, secondary colour and a detailed report.">
+  <meta property="og:url" content="https://your-username.github.io/truehue/">
+  <meta property="og:site_name" content="TrueHue">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TrueHue – Free Personality Colour Test">
+  <meta name="twitter:description" content="Discover your true personality colour. Free 30-question test, detailed report, no sign-up.">
+
+  <!-- ============================================================
+       GOOGLE ADSENSE INTEGRATION — PLACEHOLDER SETUP
+       ------------------------------------------------------------
+       BEFORE APPLYING TO ADSENSE:
+       1. Replace EVERY occurrence of ca-pub-XXXXXXXXXXXXXXXX
+          in this project with your real AdSense publisher ID.
+       2. Replace every data-ad-slot="XXXXXXXXXX" with the
+          slot ID you create in your AdSense dashboard.
+       3. Update ads.txt in the project root with the same ID.
+       4. Replace the canonical / og:url placeholder above
+          with your live GitHub Pages URL.
+       Do NOT submit to AdSense until these placeholders are
+       replaced. This site is prepared for review — it is NOT
+       yet approved by Google AdSense.
+       ============================================================ -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  <!-- Structured data: WebSite + WebApplication (no fake ratings/reviews) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TrueHue Personality Colour Test",
+    "url": "https://your-username.github.io/truehue/",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free 30-question personality colour test for entertainment and self-discovery. Not a scientifically validated psychological assessment."
+  }
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Sticky Navigation Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-logo" id="brand-home-link" role="button" tabindex="0" aria-label="TrueHue Home">
+        <div class="chroma-mark">
+          <span class="chroma-dot red"></span>
+          <span class="chroma-dot blue"></span>
+          <span class="chroma-dot yellow"></span>
+          <span class="chroma-dot green"></span>
+        </div>
+        <span class="brand-text">True<span>Hue</span></span>
+        <span class="header-tag">100% Free</span>
+      </div>
+
+      <div class="header-actions">
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="learn/index.html" class="main-nav-link">Learn</a>
+          <a href="about.html" class="main-nav-link">About</a>
+          <a href="privacy.html" class="main-nav-link">Privacy</a>
+        </nav>
+        <button type="button" class="btn btn-subtle" id="btn-open-tutorial">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>How It Works</span>
+        </button>
+        <!-- NOTE: Only ONE Start button exists on this page — the hero button below (btn-start-from-hero). The header Start button was removed to avoid duplication. -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Saved Report Alert Banner (conditionally displayed if localStorage has results) -->
+  <div class="container">
+    <div id="saved-report-banner" class="saved-report-banner hidden" role="alert">
+      <span>You have a previously saved personality report stored in this browser.</span>
+      <button type="button" class="btn btn-secondary btn-small" id="btn-view-saved-report">View Saved Report</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         1. LANDING SCREEN
+         ==================================================================== -->
+    <section id="landing-screen" class="screen-view active">
+      <!-- Hero Section -->
+      <div class="container hero-section">
+        <div class="hero-pill">
+          <span class="sparkle-dot"></span>
+          <span>30 Questions &bull; ~6 Minutes &bull; Completely Free &bull; No Sign-Up</span>
+        </div>
+
+        <h1 class="hero-title">
+          Discover Your True <br><span class="gradient-text">Personality Colour</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          A free, interactive self-discovery quiz exploring how you tend to lead, communicate, solve problems, and respond in everyday situations.
+        </p>
+
+        <div class="hero-cta-group">
+          <button type="button" class="btn btn-primary btn-large" id="btn-start-from-hero">
+            <span>Start Assessment</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <div class="hero-meta-row">
+          <div class="hero-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Primary & Secondary Synthesis</span>
+          </div>
+          <div class="hero-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>12 Nuanced Archetypes</span>
+          </div>
+          <div class="hero-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Private & In-Browser</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AdSense slot: Homepage — below introduction and the single Start button. Visually separate, never styled as a button. -->
+      <div class="container">
+        <div class="ad-slot" aria-label="Advertisement">
+          <span class="ad-label">Advertisement</span>
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        </div>
+      </div>
+
+      <!-- Meet the 4 Colours Preview Section -->
+      <div class="container colors-overview-section">
+        <div class="section-label">The 4 Core Dimensions</div>
+        <h2 class="section-title">The Four Spectrum Colours</h2>
+
+        <div class="colors-grid">
+          <!-- Red Card -->
+          <div class="color-preview-card card-red">
+            <div class="color-header-row">
+              <div class="color-avatar">R</div>
+              <div>
+                <div class="color-meta-title">RED</div>
+                <div class="color-meta-tag">The Driver</div>
+              </div>
+            </div>
+            <p class="color-snippet">
+              Confident, ambitious, decisive, competitive and action-oriented. Catalysts who cut through hesitation and drive results.
+            </p>
+            <div class="trait-badges">
+              <span class="trait-badge">Decisive</span>
+              <span class="trait-badge">Goal-Driven</span>
+              <span class="trait-badge">Tenacious</span>
+              <span class="trait-badge">Bold</span>
+            </div>
+          </div>
+
+          <!-- Blue Card -->
+          <div class="color-preview-card card-blue">
+            <div class="color-header-row">
+              <div class="color-avatar">B</div>
+              <div>
+                <div class="color-meta-title">BLUE</div>
+                <div class="color-meta-tag">The Thinker</div>
+              </div>
+            </div>
+            <p class="color-snippet">
+              Analytical, logical, organised, thoughtful and detail-oriented. Intellectual anchors who verify truth and build lasting systems.
+            </p>
+            <div class="trait-badges">
+              <span class="trait-badge">Analytical</span>
+              <span class="trait-badge">Systematic</span>
+              <span class="trait-badge">Precise</span>
+              <span class="trait-badge">Disciplined</span>
+            </div>
+          </div>
+
+          <!-- Yellow Card -->
+          <div class="color-preview-card card-yellow">
+            <div class="color-header-row">
+              <div class="color-avatar">Y</div>
+              <div>
+                <div class="color-meta-title">YELLOW</div>
+                <div class="color-meta-tag">The Influencer</div>
+              </div>
+            </div>
+            <p class="color-snippet">
+              Social, enthusiastic, creative, expressive and optimistic. Visionaries who bring infectious energy and inspire new possibilities.
+            </p>
+            <div class="trait-badges">
+              <span class="trait-badge">Charismatic</span>
+              <span class="trait-badge">Creative</span>
+              <span class="trait-badge">Optimistic</span>
+              <span class="trait-badge">Engaging</span>
+            </div>
+          </div>
+
+          <!-- Green Card -->
+          <div class="color-preview-card card-green">
+            <div class="color-header-row">
+              <div class="color-avatar">G</div>
+              <div>
+                <div class="color-meta-title">GREEN</div>
+                <div class="color-meta-tag">The Supporter</div>
+              </div>
+            </div>
+            <p class="color-snippet">
+              Patient, empathetic, dependable, calm and cooperative. The steady human bedrock who build high trust and lasting harmony.
+            </p>
+            <div class="trait-badges">
+              <span class="trait-badge">Empathetic</span>
+              <span class="trait-badge">Dependable</span>
+              <span class="trait-badge">Patient</span>
+              <span class="trait-badge">Harmonious</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Methodology & Features Section -->
+      <div class="methodology-section">
+        <div class="container">
+          <div class="section-label">Assessment Architecture</div>
+          <h2 class="section-title">Built Around Real-World Situations</h2>
+
+          <div class="methodology-grid">
+            <div class="method-card">
+              <div class="method-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <h4>30 Real-Life Situations</h4>
+              <p>Every question tests how you genuinely behave in team conflicts, project crises, social dilemmas, and strategic trade-offs—never asking shallow or predictable questions.</p>
+            </div>
+
+            <div class="method-card">
+              <div class="method-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              </div>
+              <h4>Dual-Colour Synthesis</h4>
+              <p>Human beings are multifaceted. TrueHue pairs your dominant Primary Driver with your supporting Secondary Trait to synthesize one of 12 distinct behavioral archetypes.</p>
+            </div>
+
+            <div class="method-card">
+              <div class="method-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h4>Zero Accounts or Tracking</h4>
+              <p>Completely client-side, free forever, and instant. Your responses never leave your device, ensuring maximum privacy and peace of mind.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AdSense slot: Homepage — between content sections, visually separate from content -->
+      <div class="container">
+        <div class="ad-slot" aria-label="Advertisement">
+          <span class="ad-label">Advertisement</span>
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        </div>
+      </div>
+
+      <!-- Learn: Original educational content preview (internal links for readers and search) -->
+      <div class="container learn-preview-section">
+        <div class="section-label">Learn</div>
+        <h2 class="section-title">Understand Personality Colours</h2>
+        <p class="learn-preview-intro">Short, practical guides that explain what the four colours mean, how combinations work, and how to use your result for reflection and better teamwork. All content is original and written for general readers.</p>
+        <div class="learn-grid">
+          <a class="learn-card" href="learn/four-colours.html">
+            <span class="learn-card-kicker">Guide 1</span>
+            <h3>Understanding the Four Personality Colours</h3>
+            <p>Red, Blue, Yellow and Green explained through everyday behaviour — strengths, blind spots and what each colour values most.</p>
+            <span class="learn-card-link">Read guide &rarr;</span>
+          </a>
+          <a class="learn-card" href="learn/what-your-colour-means.html">
+            <span class="learn-card-kicker">Guide 2</span>
+            <h3>What Does Your Personality Colour Mean?</h3>
+            <p>How to read your primary and secondary colour, your percentages, and the Situational Consistency Matrix without over-interpreting a single score.</p>
+            <span class="learn-card-link">Read guide &rarr;</span>
+          </a>
+          <a class="learn-card" href="learn/personality-combinations.html">
+            <span class="learn-card-kicker">Guide 3</span>
+            <h3>Understanding Personality Combinations</h3>
+            <p>Why TrueHue pairs a primary with a secondary colour, what the 12 archetypes describe, and how combinations can offer a more nuanced reflection than a single label.</p>
+            <span class="learn-card-link">Read guide &rarr;</span>
+          </a>
+          <a class="learn-card" href="learn/communication.html">
+            <span class="learn-card-kicker">Guide 4</span>
+            <h3>How Personality Influences Communication</h3>
+            <p>Why the same message lands differently with different colours — and practical ways to adjust tone, pace and detail without changing who you are.</p>
+            <span class="learn-card-link">Read guide &rarr;</span>
+          </a>
+          <a class="learn-card" href="learn/personal-strengths.html">
+            <span class="learn-card-kicker">Guide 5</span>
+            <h3>Understanding Your Personal Strengths</h3>
+            <p>How to turn a colour result into useful self-knowledge: spotting strengths, noticing overextensions, and choosing one growth area at a time.</p>
+            <span class="learn-card-link">Read guide &rarr;</span>
+          </a>
+          <a class="learn-card learn-card-all" href="learn/index.html">
+            <span class="learn-card-kicker">All guides</span>
+            <h3>Browse the Learn Library</h3>
+            <p>Start with the four colours, then explore combinations, communication and strengths at your own pace.</p>
+            <span class="learn-card-link">View all guides &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Reflection & Entertainment Disclaimer Strip -->
+      <div class="disclaimer-strip">
+        <div class="container">
+          <div class="disclaimer-content">
+            <div class="disclaimer-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div>
+              <strong>Self-Discovery & Reflection Notice:</strong>
+              TrueHue is an exploratory self-discovery tool created for entertainment, personal reflection, and team communication insight. It is not intended as a clinical or scientifically validated psychological or medical assessment.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. QUIZ ENGINE SCREEN
+         ==================================================================== -->
+    <section id="quiz-screen" class="screen-view quiz-screen hidden">
+      <div class="container narrow-container">
+        <!-- Quiz Header Bar with Category, Counter & Time -->
+        <div class="quiz-header-bar">
+          <div class="quiz-badge-group">
+            <span class="quiz-cat-pill" id="quiz-category-badge">Teamwork & Leadership</span>
+            <span class="quiz-time-pill" id="quiz-estimated-time">~6 min remaining</span>
+          </div>
+          <div class="quiz-counter-text" id="quiz-progress-text">1 of 30</div>
+        </div>
+
+        <!-- Animated Progress Track -->
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-bar" id="quiz-progress-bar" style="width: 3.33%;"></div>
+        </div>
+
+        <!-- Compact live colour lean display; presentation only, final scoring remains unchanged. -->
+        <div class="live-lean-widget" id="live-lean-widget" role="group" aria-label="Your Lean, current answer pattern" aria-live="polite">
+          <span class="live-lean-title">Your Lean</span>
+          <div class="live-lean-bars">
+            <div class="live-lean-bar" data-color="red" aria-label="Red">
+              <span class="live-lean-percent" id="lean-red-percent">0%</span>
+              <div class="live-lean-track"><span class="live-lean-fill red" id="lean-red-fill"></span></div>
+            </div>
+            <div class="live-lean-bar" data-color="blue" aria-label="Blue">
+              <span class="live-lean-percent" id="lean-blue-percent">0%</span>
+              <div class="live-lean-track"><span class="live-lean-fill blue" id="lean-blue-fill"></span></div>
+            </div>
+            <div class="live-lean-bar" data-color="yellow" aria-label="Yellow">
+              <span class="live-lean-percent" id="lean-yellow-percent">0%</span>
+              <div class="live-lean-track"><span class="live-lean-fill yellow" id="lean-yellow-fill"></span></div>
+            </div>
+            <div class="live-lean-bar" data-color="green" aria-label="Green">
+              <span class="live-lean-percent" id="lean-green-percent">0%</span>
+              <div class="live-lean-track"><span class="live-lean-fill green" id="lean-green-fill"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Scenario Card -->
+        <div class="question-card">
+          <div class="question-pre-tag" id="question-number">Question 1</div>
+          <h2 class="question-title" id="question-scenario">
+            Loading scenario...
+          </h2>
+
+          <!-- Options Container -->
+          <div class="options-grid" id="options-container" role="radiogroup" aria-label="Answer options">
+            <!-- Dynamically injected via app.js -->
+          </div>
+        </div>
+
+        <!-- Controls Row -->
+        <div class="quiz-controls-row">
+          <button type="button" class="btn btn-secondary" id="btn-quiz-back" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>Previous</span>
+          </button>
+
+          <div class="quiz-kb-hints" aria-hidden="true">
+            <span>Shortcuts:</span>
+            <span class="kb-key">1-4</span>
+            <span>or</span>
+            <span class="kb-key">A-D</span>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btn-quiz-next" disabled>
+            <span>Next</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. ANALYZING / CALCULATION SCREEN
+         ==================================================================== -->
+    <section id="analyzing-screen" class="screen-view analyzing-screen hidden">
+      <div class="container">
+        <div class="analyzing-card">
+          <div class="analyzing-orb">
+            <div class="analyzing-ring"></div>
+            <div class="analyzing-inner-glow"></div>
+          </div>
+          <h2 class="analyzing-title">Calculating Your Chromatic Profile</h2>
+          <p class="analyzing-status" id="analyzing-status-text">Evaluating 30 situational responses...</p>
+          <div class="analyzing-track">
+            <div class="analyzing-bar" id="analyzing-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. RESULTS DASHBOARD
+         ==================================================================== -->
+    <section id="results-screen" class="screen-view results-screen hidden">
+      <div class="container">
+        <!-- Hero Profile Banner Card -->
+        <div class="results-hero-card">
+          <div class="hero-badge-pill" id="results-hero-badge">
+            <span class="color-dot" style="background: #E04848;"></span>
+            <span class="badge-text">Primary: Driver &bull; Secondary: Thinker</span>
+          </div>
+
+          <div class="archetype-title-row">
+            <h1 class="archetype-main-name" id="results-archetype-name">The Trailblazer</h1>
+            <span class="archetype-subtitle-badge" id="results-archetype-subtitle">Dynamic Visionary & Action Leader</span>
+          </div>
+
+          <p class="archetype-tagline-quote" id="results-archetype-tagline">
+            "Marrying bold decisiveness with infectious energy to build ambitious movements."
+          </p>
+
+          <p class="archetype-lead-desc" id="results-overall-description">
+            Your primary Red driver propels you to act decisively and take command, while your secondary Yellow brings magnetic charisma...
+          </p>
+
+          <div class="results-action-row">
+            <button type="button" class="btn btn-primary" id="btn-share-results">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span>Share Profile Summary</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-print-results">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Print / Save as PDF</span>
+            </button>
+            <button type="button" class="btn btn-subtle" id="btn-restart-test">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>Retake Test</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Visualizations Dual Cards (Donut & Radar) -->
+        <div class="charts-dual-section">
+          <!-- Donut Percentage Breakdown -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3>Personality Colour Distribution</h3>
+              <p>Percentage balance of your cognitive & behavioural tendencies</p>
+            </div>
+            <div class="chart-stage-box" id="donut-chart-container">
+              <!-- Injected by app.js -->
+            </div>
+          </div>
+
+          <!-- Radar Matrix Chart -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3>4-Vector Behavioural Radar</h3>
+              <p>Action (Red), Analysis (Blue), Connection (Yellow), Empathy (Green)</p>
+            </div>
+            <div class="chart-stage-box" id="radar-chart-container">
+              <!-- Injected by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Color Breakdown Pills Grid -->
+        <div class="color-pills-grid" id="results-color-pills">
+          <!-- Injected by app.js -->
+        </div>
+
+        <!-- Detailed Analysis Navigation Tabs -->
+        <nav class="results-tabs-nav" role="tablist" aria-label="Detailed Results Tabs">
+          <button type="button" class="results-tab-btn active" data-tab="overview" role="tab" aria-selected="true" aria-controls="panel-overview">Overview & Dimensions</button>
+          <button type="button" class="results-tab-btn" data-tab="analysis" role="tab" aria-selected="false" aria-controls="panel-analysis">Detailed Analysis</button>
+          <button type="button" class="results-tab-btn" data-tab="insights" role="tab" aria-selected="false" aria-controls="panel-insights">Interesting Insights</button>
+          <button type="button" class="results-tab-btn" data-tab="synergy" role="tab" aria-selected="false" aria-controls="panel-synergy">Team & Relationship Synergy</button>
+        </nav>
+
+        <!-- Tab Panels -->
+        <div id="panel-overview" class="results-tab-panel active" role="tabpanel"></div>
+        <div id="panel-analysis" class="results-tab-panel hidden" role="tabpanel"></div>
+        <div id="panel-insights" class="results-tab-panel hidden" role="tabpanel"></div>
+        <div id="panel-synergy" class="results-tab-panel hidden" role="tabpanel"></div>
+
+        <!-- AdSense slot: Results — below the full personality analysis only -->
+        <div class="ad-slot ad-slot-results" aria-label="Advertisement">
+          <span class="ad-label">Advertisement</span>
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       MODALS
+       ==================================================================== -->
+  <!-- Tutorial / How It Works Modal -->
+  <div id="tutorial-modal" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="tutorial-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="tutorial-modal-title">How TrueHue Works</h3>
+        <button type="button" class="btn btn-subtle btn-icon" id="btn-close-tutorial" aria-label="Close tutorial">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>This self-discovery quiz explores patterns in how you respond to everyday situations across four personality colours. Answer as you would typically act; the result is a reflection prompt, not a scientific or clinical assessment.</p>
+
+        <div class="tutorial-step-list">
+          <div class="tutorial-step">
+            <div class="step-badge">1</div>
+            <div class="step-content">
+              <h5>Trust Your Natural Gut Instinct</h5>
+              <p>Choose what you <em>actually</em> do in real life, not what you think sounds most ideal or professional.</p>
+            </div>
+          </div>
+
+          <div class="tutorial-step">
+            <div class="step-badge">2</div>
+            <div class="step-content">
+              <h5>No Colour is Better or Worse</h5>
+              <p>Every profile possesses immense strengths and subtle blindspots. A balanced team and healthy life requires all four colours.</p>
+            </div>
+          </div>
+
+          <div class="tutorial-step">
+            <div class="step-badge">3</div>
+            <div class="step-content">
+              <h5>Full Control Over Your Answers</h5>
+              <p>Take your time. You can navigate back at any point during the 30 questions to adjust an answer before submitting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <!-- Only ONE Start button on the homepage (hero). This button only closes the tutorial so the single hero button remains the sole Start control. -->
+        <button type="button" class="btn btn-primary btn-large" style="width: 100%;" id="btn-start-from-tutorial">
+          Got It — Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share / Copy Modal -->
+  <div id="share-modal" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="share-modal-title">Share Your Personality Profile</h3>
+        <button type="button" class="btn btn-subtle btn-icon" id="btn-close-share-modal" aria-label="Close share dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Copy this formatted summary to share with colleagues, friends, or on social media:</p>
+        <div class="share-textbox" id="share-modal-text"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" style="width: 100%;" id="btn-copy-share-text">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy to Clipboard</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Message -->
+  <div id="toast-message" class="toast-message hidden" role="status" aria-live="polite">
+    Notification text
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>TrueHue</strong> &bull; Free Personality Colour Assessment
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <span class="footer-link" id="footer-tutorial-trigger">How It Works</span>
+        <a class="footer-link" href="learn/index.html">Learn</a>
+        <a class="footer-link" href="about.html">About</a>
+        <a class="footer-link" href="privacy.html">Privacy Policy</a>
+        <span class="footer-link" id="footer-restart-trigger">Restart Test</span>
+      </nav>
+      <div class="footer-copy">
+        &copy; 2026 TrueHue. Self-discovery tool for entertainment and personal reflection — not a scientifically validated psychological assessment.
+        <span class="footer-disclosure">Advertising: This site may display ads served by Google AdSense. See our <a href="privacy.html#advertising-cookies">Privacy Policy</a> for cookie and advertising details.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data/questions.js"></script>
+  <script src="data/archetypes.js"></script>
+  <script src="app.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a669dfe7484293ce',t:'MTc5NjcxMzAzMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a669dfe7484293ce',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
