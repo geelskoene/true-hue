@@ -1,0 +1,6 @@
+# TrueHue AdSense seller declaration placeholder
+# BEFORE PUBLISHING: Replace this entire placeholder entry with the exact seller declaration supplied in your Google AdSense account.
+# Do not guess, copy another publisher's entry, or submit this placeholder as a valid declaration.
+# Format: google.com, pub-YOUR_REAL_PUBLISHER_ID, DIRECT, YOUR_VERIFIED_GOOGLE_SELLER_ID
+# Example fields only — values below are deliberately NOT real credentials:
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, GOOGLE_SELLER_ID_PLACEHOLDER
