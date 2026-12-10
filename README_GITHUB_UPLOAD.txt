@@ -1,10 +1,9 @@
 TRUEHUE — GITHUB PAGES UPLOAD
 
-1) Create a GitHub repository named exactly: truehue
+1) The repository is named true-hue.
 2) Upload the CONTENTS of this folder to the repository root (not this folder as a nested folder).
 3) Confirm index.html, styles.css and app.js are visible at the repository top level; data/ and learn/ must remain folders.
-4) Before publishing, replace every https://your-username.github.io/truehue/ placeholder in HTML, sitemap.xml and robots.txt with your real GitHub Pages URL.
-   Expected format if your repository is named truehue: https://YOUR-GITHUB-USERNAME.github.io/truehue/
+4) The configured GitHub Pages URL is https://geelskoene.github.io/true-hue/. If the site moves, update the URLs in HTML, sitemap.xml and robots.txt.
 5) Go to repository Settings > Pages. Choose Deploy from a branch, select main and /(root), then Save.
 6) Wait for GitHub Pages to publish and open the URL shown on the Pages settings screen.
 
